@@ -1,1 +1,1 @@
-print("Conflict Resolution Test, Developer A")
+# Developer B - Merge Conflict Testing
