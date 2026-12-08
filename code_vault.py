@@ -18,7 +18,7 @@ class CodeVault(EscapePuzzle):
         if self.get_status() or self.is_locked_out():
             return False
 
-        answer = user_answer
+        answer = user_answer.strip()
 
         if len(answer) == 4 and answer.isdigit():
 
