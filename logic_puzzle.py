@@ -1,8 +1,8 @@
 from escape_puzzle import EscapePuzzle
 
 class LogicPuzzle(EscapePuzzle):
-    def __init__(self, puzzle_name, answer):
-        super().__init__(puzzle_name, answer)
+    def __init__(self):
+        super().__init__("Logic Console", "15")
 
     def display_puzzle(self):
         print("===== LOGIC CONSOLE =====")
@@ -11,7 +11,7 @@ class LogicPuzzle(EscapePuzzle):
         print("The result is 57.")
         print("What is the original security code?")
 
-    def is_correct(self, user_answer):
+    def check_answer(self, user_answer):
         if self.get_status() or self.is_locked_out():
             return False
 
@@ -22,7 +22,7 @@ class LogicPuzzle(EscapePuzzle):
             self.record_attempt()
             return False
 
-        if user_answer == self.__answer:
+        if self.is_correct(str(user_answer)):
             self.mark_solved()
             return True
         else:
